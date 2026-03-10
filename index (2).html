@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Sneaker Ball 2026 · G Men of Nashville</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C9A84C;--gold2:#E8C96B;--gold3:#8B6914;
+  --black:#080808;--s1:#111;--s2:#181818;--s3:#222;--s4:#2C2C2C;
+  --text:#F2F2F2;--muted:#777;--dim:#2E2E2E;
+  --green:#30D158;--red:#FF453A;--blue:#0A84FF;--orange:#FF9F0A;
+  --cashapp:#00D632;--purple:#BF5AF2;
+  --r:18px;--rs:12px;
+  --font-d:'Cormorant Garamond',serif;--font:'DM Sans',-apple-system,sans-serif
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--font);background:var(--black);color:var(--text);display:flex;flex-direction:column;align-items:center}
+.screen{display:none;width:100%;max-width:430px;height:100vh;flex-direction:column;overflow-y:auto;overflow-x:hidden}
+.screen.active{display:flex}
+.screen::-webkit-scrollbar{display:none}
+
+/* HOME */
+.home-hero{padding:44px 24px 0;text-align:center}
+.sneaker{font-size:58px;filter:drop-shadow(0 0 20px #C9A84C55);animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.home-title{font-family:var(--font-d);font-size:30px;color:var(--gold);margin-top:10px;line-height:1.1}
+.home-sub{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.cd-row{display:flex;gap:8px;justify-content:center;margin:16px 0 0}
+.cd-box{background:var(--s2);border:1px solid var(--dim);border-radius:10px;padding:8px 12px;text-align:center;min-width:52px}
+.cd-n{font-family:var(--font-d);font-size:22px;color:var(--gold);line-height:1}
+.cd-l{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.event-pill{display:inline-flex;align-items:center;gap:6px;background:var(--s2);border:1px solid var(--dim);border-radius:30px;padding:7px 14px;font-size:12px;color:var(--muted);margin:12px auto 0}
+.event-pill b{color:var(--gold)}
+.role-grid{display:flex;flex-direction:column;gap:9px;padding:16px 16px 0}
+.role-card{background:var(--s2);border:1px solid var(--dim);border-radius:var(--r);padding:15px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:transform .15s}
+.role-card:active{transform:scale(.97)}
+.role-card.gold-card{border-color:var(--gold)44;background:linear-gradient(135deg,#130E00,#1C1500)}
+.ri{width:46px;height:46px;background:var(--s3);border:1px solid var(--dim);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0}
+.ri.gold{background:linear-gradient(135deg,#16110A,#221A00);border-color:var(--gold)33}
+.rname{font-size:15px;font-weight:600}
+.rdesc{font-size:11px;color:var(--muted);margin-top:2px}
+.rchev{color:var(--muted);font-size:20px}
+.gpill{display:inline-block;background:var(--gold);color:#000;font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;border-radius:20px;margin-left:6px;vertical-align:middle}
+.gpill.green{background:var(--cashapp)}
+.gpill.purple{background:var(--purple)}
+
+/* HEADER */
+.hdr{display:flex;align-items:center;gap:10px;padding:46px 16px 4px;flex-shrink:0}
+.back{width:32px;height:32px;background:var(--s2);border:1px solid var(--dim);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;flex-shrink:0;color:var(--text)}
+.back:active{background:var(--s3)}
+.hdr-t{font-size:18px;font-weight:600;flex:1}
+.hdr-a{font-size:13px;color:var(--gold);font-weight:600;cursor:pointer}
+
+/* TABS */
+.tabs{display:flex;gap:5px;padding:10px 16px 0;flex-shrink:0}
+.tab{flex:1;padding:8px 3px;border-radius:9px;text-align:center;font-size:11px;font-weight:500;cursor:pointer;background:var(--s2);color:var(--muted);border:none;font-family:var(--font);transition:all .15s}
+.tab.on{background:var(--gold);color:#000;font-weight:700}
+
+/* STATS */
+.stats{display:flex;gap:6px;padding:10px 16px 0;flex-shrink:0}
+.stat{flex:1;background:var(--s2);border:1px solid var(--dim);border-radius:var(--rs);padding:10px 5px;text-align:center}
+.stat-n{font-family:var(--font-d);font-size:20px;color:var(--gold)}
+.stat-l{font-size:9px;color:var(--muted);margin-top:1px}
+
+/* CARDS */
+.list{display:flex;flex-direction:column;gap:9px;padding:10px 16px 0}
+.card{background:var(--s2);border:1px solid var(--dim);border-radius:var(--r);padding:14px;cursor:pointer;transition:transform .12s}
+.card:active{transform:scale(.98)}
+.crow{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.ct{font-size:14px;font-weight:600}
+.cs{font-size:11px;color:var(--muted);margin-top:3px}
+.badge{padding:3px 8px;border-radius:20px;font-size:10px;font-weight:700;flex-shrink:0;white-space:nowrap}
+.bg{background:#30D15820;color:var(--green)}
+.bb{background:#0A84FF20;color:var(--blue)}
+.bgo{background:#C9A84C20;color:var(--gold)}
+.br{background:#FF453A20;color:var(--red)}
+.bca{background:#00D63220;color:var(--cashapp)}
+.bpu{background:#BF5AF220;color:var(--purple)}
+
+/* TICKET */
+.tkt{margin:12px 16px 0;background:linear-gradient(135deg,#140D00,#1E1400);border:1px solid var(--gold)30;border-radius:var(--r);padding:18px;position:relative;overflow:hidden}
+.tkt.afterparty{background:linear-gradient(135deg,#0A0016,#110020);border-color:var(--purple)44}
+.tkt.afterparty::before{content:'🎵';position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-size:90px;opacity:.06}
+.tkt::before{content:'👟';position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-size:90px;opacity:.05}
+.tkt-ev{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:600}
+.tkt.afterparty .tkt-ev{color:var(--purple)}
+.tkt-name{font-family:var(--font-d);font-size:22px;color:#fff;margin:4px 0 2px;line-height:1.1}
+.tkt-email{font-size:11px;color:var(--muted)}
+.tkt-div{border:none;border-top:1px dashed #3A2500;margin:12px 0}
+.tkt.afterparty .tkt-div{border-top-color:#3A0060}
+.tkt-meta{display:flex;gap:14px}
+.tkt-mi label{font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.tkt-mi span{font-size:12px;font-weight:600;color:var(--gold)}
+.tkt.afterparty .tkt-mi span{color:var(--purple)}
+.tkt-qr{width:52px;height:52px;background:#fff;border-radius:7px;display:flex;align-items:center;justify-content:center;margin-left:auto;margin-top:-12px;flex-shrink:0}
+.qr-pat{width:44px;height:44px;background:repeating-conic-gradient(#000 0% 25%,#fff 0% 50%) 0 0/6px 6px,repeating-conic-gradient(#000 0% 25%,#fff 0% 50%) 3px 3px/6px 6px;border-radius:3px}
+.tkt-foot{margin-top:10px;display:flex;justify-content:space-between;align-items:center}
+.tkt-venue{font-size:10px;color:#555}
+
+/* FORMS */
+.fgrp{margin-bottom:12px}
+.flabel{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;display:block}
+.finput{width:100%;background:var(--s2);border:1px solid var(--dim);border-radius:var(--rs);padding:12px 13px;color:var(--text);font-size:16px;outline:none;font-family:var(--font);-webkit-appearance:none;transition:border-color .15s}
+.finput:focus{border-color:var(--gold)55}
+.fsel{width:100%;background:var(--s2);border:1px solid var(--dim);border-radius:var(--rs);padding:12px 13px;color:var(--text);font-size:16px;outline:none;font-family:var(--font);-webkit-appearance:none}
+.fsec{padding:12px 16px 0}
+
+/* BUTTONS */
+.btn{width:100%;padding:14px;border-radius:var(--rs);font-size:14px;font-weight:600;cursor:pointer;border:none;font-family:var(--font);transition:all .12s;display:flex;align-items:center;justify-content:center;gap:7px}
+.btn:active{transform:scale(.98);opacity:.9}
+.btn-gold{background:var(--gold);color:#000}
+.btn-s{background:var(--s2);color:var(--text);border:1px solid var(--dim)}
+.btn-red{background:#FF453A20;color:var(--red)}
+.btn-green{background:var(--green);color:#000}
+.btn-ca{background:var(--cashapp);color:#fff;font-weight:700}
+.btn-pp{background:#003087;color:#fff}
+.btn-purple{background:var(--purple);color:#fff}
+.bwrap{padding:12px 16px 0;display:flex;flex-direction:column;gap:9px}
+
+/* PIN */
+.pin-dots{display:flex;gap:14px;justify-content:center;margin:24px 0 20px}
+.pin-dot{width:12px;height:12px;border-radius:50%;background:var(--s3);border:2px solid var(--dim);transition:all .15s}
+.pin-dot.on{background:var(--gold);border-color:var(--gold)}
+.pin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:0 16px}
+.pkey{height:62px;background:var(--s2);border:1px solid var(--dim);border-radius:13px;font-size:23px;font-weight:300;cursor:pointer;color:var(--text);font-family:var(--font);display:flex;align-items:center;justify-content:center;transition:all .1s}
+.pkey:active{background:var(--s3);transform:scale(.95)}
+
+/* PAYMENT METHOD SELECT */
+.pay-method-row{display:flex;gap:8px;margin-bottom:12px}
+.pay-opt{flex:1;padding:12px 6px;border-radius:12px;border:2px solid var(--dim);background:var(--s2);text-align:center;cursor:pointer;transition:all .15s;font-family:var(--font)}
+.pay-opt.sel-ca{border-color:var(--cashapp);background:#00160A}
+.pay-opt.sel-pp{border-color:#009cde;background:#000D1A}
+.pay-opt:active{transform:scale(.97)}
+.pay-opt-icon{font-size:20px;margin-bottom:4px}
+.pay-opt-label{font-size:11px;font-weight:600;color:var(--muted)}
+.pay-opt.sel-ca .pay-opt-label{color:var(--cashapp)}
+.pay-opt.sel-pp .pay-opt-label{color:#009cde}
+
+/* TYPE CARDS */
+.type-card{background:var(--s2);border:2px solid var(--dim);border-radius:var(--r);padding:13px;cursor:pointer;transition:all .15s;display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.type-card.sel{border-color:var(--gold);background:#16100A}
+.type-card.sel-ap{border-color:var(--purple);background:#0E0018}
+.type-card:active{transform:scale(.98)}
+.tcheck{width:20px;height:20px;border-radius:50%;border:2px solid var(--dim);display:flex;align-items:center;justify-content:center;font-size:11px;transition:all .15s}
+.type-card.sel .tcheck{background:var(--gold);border-color:var(--gold);color:#000}
+.type-card.sel-ap .tcheck{background:var(--purple);border-color:var(--purple);color:#fff}
+
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;background:#000D;z-index:200;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.modal{background:var(--s1);border-radius:22px 22px 0 0;padding:22px 16px 42px;width:100%;max-width:430px}
+.modal-handle{width:32px;height:4px;background:var(--dim);border-radius:2px;margin:0 auto 20px}
+.modal-t{font-size:18px;font-weight:700;margin-bottom:6px}
+.modal-s{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.5}
+
+/* SOCIAL SHARE SCREEN */
+.social-screen{padding:0}
+.ad-copy-box{background:var(--s2);border:1px solid var(--dim);border-radius:var(--r);padding:16px;margin:12px 16px 0;position:relative}
+.ad-copy-label{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.copy-chip{background:var(--gold);color:#000;font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px;cursor:pointer;border:none;font-family:var(--font)}
+.copy-chip:active{opacity:.8}
+.ad-copy-text{font-size:13px;line-height:1.65;color:var(--text);white-space:pre-wrap}
+.platform-row{display:flex;gap:8px;padding:12px 16px 0}
+.plat-btn{flex:1;padding:12px 4px;border-radius:12px;border:1px solid var(--dim);background:var(--s2);text-align:center;cursor:pointer;font-family:var(--font);font-size:11px;font-weight:600;color:var(--muted);transition:all .15s}
+.plat-btn:active{transform:scale(.97);background:var(--s3)}
+.plat-btn .pi{font-size:20px;display:block;margin-bottom:3px}
+.plat-tab-row{display:flex;gap:5px;padding:10px 16px 0;flex-shrink:0}
+.plat-tab{flex:1;padding:8px 3px;border-radius:9px;text-align:center;font-size:11px;font-weight:500;cursor:pointer;background:var(--s2);color:var(--muted);border:none;font-family:var(--font);transition:all .15s}
+.plat-tab.on{background:var(--purple);color:#fff;font-weight:700}
+
+/* QR */
+.qr-hero{display:flex;flex-direction:column;align-items:center;padding:0 24px;text-align:center}
+.qr-frame{background:#fff;border-radius:18px;padding:14px;margin:14px 0;box-shadow:0 0 50px var(--gold)22}
+.share-row{display:flex;gap:8px;width:100%}
+.share-btn{flex:1;background:var(--s2);border:1px solid var(--dim);border-radius:var(--rs);padding:11px 5px;text-align:center;cursor:pointer;font-size:11px;font-weight:600;font-family:var(--font);color:var(--text);transition:all .15s}
+.share-btn:active{background:var(--s3)}
+
+/* REG */
+.reg-hero{text-align:center;padding:0 24px 14px}
+.reg-icon{font-size:50px;margin-bottom:10px}
+.reg-title{font-family:var(--font-d);font-size:26px;color:var(--gold)}
+.reg-sub{font-size:13px;color:var(--muted);margin-top:5px;line-height:1.5}
+
+/* SUCCESS */
+.suc-screen{align-items:center;justify-content:center;text-align:center;padding:40px 20px}
+.suc-icon{font-size:64px;margin-bottom:16px;animation:pop .4s cubic-bezier(.36,.07,.19,.97)}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.suc-title{font-family:var(--font-d);font-size:28px;color:var(--gold);margin-bottom:7px}
+.suc-sub{color:var(--muted);font-size:13px;line-height:1.5}
+
+/* ALLOTMENT */
+.allot-card{background:linear-gradient(135deg,#14100A,#1C1500);border:1px solid var(--gold)30;border-radius:var(--r);padding:14px;margin:10px 16px 0}
+.allot-row{display:flex;justify-content:space-between;align-items:center}
+.allot-label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.allot-val{font-family:var(--font-d);font-size:20px;color:var(--gold)}
+.allot-bar-wrap{background:var(--s3);border-radius:4px;height:5px;margin-top:8px;overflow:hidden}
+.allot-bar{background:linear-gradient(90deg,var(--gold3),var(--gold));height:100%;border-radius:4px;transition:width .4s}
+.export-bar{display:flex;gap:6px;padding:9px 16px 0;flex-shrink:0}
+.exp-btn{flex:1;background:var(--s2);border:1px solid var(--dim);border-radius:9px;padding:8px 4px;text-align:center;font-size:10px;font-weight:600;cursor:pointer;color:var(--muted);font-family:var(--font);transition:all .15s}
+.exp-btn:active{background:var(--s3);color:var(--text)}
+
+/* CASH APP */
+.ca-logo{display:inline-flex;align-items:center;gap:5px;background:var(--cashapp);color:#fff;font-weight:800;font-size:12px;padding:3px 9px;border-radius:6px}
+.ca-logo .dollar{background:#fff;color:var(--cashapp);width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;margin-right:2px}
+.ca-tag{font-size:13px;color:var(--cashapp);font-weight:600}
+
+/* PAY STATUS */
+.pay-status{background:#30D15815;border:1px solid #30D15830;border-radius:var(--rs);padding:11px 13px;display:flex;gap:10px;align-items:center;margin-bottom:9px}
+.pay-status.ca{background:#00D63215;border-color:#00D63230}
+.pay-status-t{font-size:13px;font-weight:600;color:var(--green)}
+.pay-status-t.ca{color:var(--cashapp)}
+
+/* MISC */
+.divider{height:1px;background:var(--dim);margin:12px 16px 0;opacity:.5}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden}
+.scroll::-webkit-scrollbar{display:none}
+.spacer{height:30px}
+.tkt-count{display:inline-flex;align-items:center;gap:5px;background:var(--gold)15;border:1px solid var(--gold)30;border-radius:20px;padding:4px 12px;font-size:12px;color:var(--gold);font-weight:600;margin-top:10px}
+.fade-in{animation:fi .25s ease}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.section-label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);padding:14px 16px 0}
+</style>
+</head>
+<body>
+
+<!-- ═══ HOME ═══ -->
+<div class="screen active" id="s-home">
+  <div class="home-hero">
+    <div class="sneaker">👟</div>
+    <div class="home-title">Sneaker Ball 2026</div>
+    <div class="home-sub">G Men of Nashville</div>
+    <div class="event-pill">📍 <b>The Hutton Hotel</b> · Apr 11 · 7:30 PM</div>
+    <div class="cd-row" id="cd"></div>
+  </div>
+  <div class="role-grid">
+    <div class="role-card" onclick="goPin()">
+      <div class="ri">🛡️</div>
+      <div style="flex:1"><div class="rname">Admin <span class="gpill">PIN</span></div><div class="rdesc">Full control · manage all tickets</div></div>
+      <div class="rchev">›</div>
+    </div>
+    <div class="role-card" onclick="go('s-seller')">
+      <div class="ri">🤝</div>
+      <div style="flex:1"><div class="rname">Seller</div><div class="rdesc">Sell & assign your 10 tickets</div></div>
+      <div class="rchev">›</div>
+    </div>
+    <div class="role-card" onclick="go('s-guest')">
+      <div class="ri">🎟️</div>
+      <div style="flex:1"><div class="rname">Guest</div><div class="rdesc">Find my ticket or buy one</div></div>
+      <div class="rchev">›</div>
+    </div>
+    <div class="role-card gold-card" onclick="go('s-register')">
+      <div class="ri gold">📋</div>
+      <div style="flex:1"><div class="rname" style="color:var(--gold)">Register as Seller <span class="gpill">QR</span></div><div class="rdesc">Scan · enter name · get 10 tickets</div></div>
+      <div class="rchev" style="color:var(--gold)">›</div>
+    </div>
+  </div>
+  <div class="bwrap" style="margin-top:14px">
+    <button class="btn btn-s" onclick="go('s-qr')" style="font-size:13px">📲 Share Registration QR</button>
+    <button class="btn btn-s" onclick="go('s-social')" style="font-size:13px;border-color:var(--purple)33;color:var(--purple)">✨ Share to Social Media</button>
+  </div>
+  <div class="spacer"></div>
+</div>
+
+<!-- ═══ PIN ═══ -->
+<div class="screen" id="s-pin">
+  <div class="hdr"><button class="back" onclick="go('s-home')">‹</button><div class="hdr-t">Admin Access</div></div>
+  <div style="text-align:center;padding:28px 24px 0;color:var(--muted);font-size:14px">Enter your 4-digit PIN</div>
+  <div class="pin-dots"><div class="pin-dot" id="pd0"></div><div class="pin-dot" id="pd1"></div><div class="pin-dot" id="pd2"></div><div class="pin-dot" id="pd3"></div></div>
+  <div class="pin-grid">
+    <button class="pkey" onclick="pin('1')">1</button><button class="pkey" onclick="pin('2')">2</button><button class="pkey" onclick="pin('3')">3</button>
+    <button class="pkey" onclick="pin('4')">4</button><button class="pkey" onclick="pin('5')">5</button><button class="pkey" onclick="pin('6')">6</button>
+    <button class="pkey" onclick="pin('7')">7</button><button class="pkey" onclick="pin('8')">8</button><button class="pkey" onclick="pin('9')">9</button>
+    <button class="pkey" onclick="pin('clear')" style="font-size:12px;color:var(--muted)">clear</button>
+    <button class="pkey" onclick="pin('0')">0</button>
+    <button class="pkey" onclick="pin('del')" style="font-size:20px">⌫</button>
+  </div>
+  <div id="pin-err" style="text-align:center;color:var(--red);font-size:13px;margin-top:16px;display:none">Wrong PIN · Try 1234</div>
+</div>
+
+<!-- ═══ ADMIN ═══ -->
+<div class="screen" id="s-admin">
+  <div class="hdr"><button class="back" onclick="go('s-home')">‹</button><div class="hdr-t">Admin</div><div class="hdr-a" onclick="go('s-qr')">📲 QR</div></div>
+  <div class="stats" id="admin-stats"></div>
+  <div class="export-bar">
+    <button class="exp-btn" onclick="exportCSV()">⬇ CSV</button>
+    <button class="exp-btn" onclick="copyGuestList()">📋 Copy</button>
+    <button class="exp-btn" onclick="go('s-qr')">QR Code</button>
+    <button class="exp-btn" onclick="go('s-social')">📣 Share</button>
+  </div>
+  <div class="tabs">
+    <button class="tab on" onclick="aTab('tickets',this)">Tickets</button>
+    <button class="tab" onclick="aTab('sellers',this)">Sellers</button>
+    <button class="tab" onclick="aTab('guests',this)">Guests</button>
+    <button class="tab" onclick="aTab('add',this)">+ New</button>
+  </div>
+  <div class="scroll">
+    <div id="at-tickets"><div class="list" id="a-tlist"></div></div>
+    <div id="at-sellers" style="display:none"><div class="list" id="a-slist"></div></div>
+    <div id="at-guests" style="display:none"><div class="list" id="a-glist"></div></div>
+    <div id="at-add" style="display:none">
+      <div class="fsec">
+        <div class="fgrp"><label class="flabel">Ticket Type</label>
+          <select class="fsel" id="a-type">
+            <option value="Individual">Individual — $150</option>
+            <option value="Table">Table of 10 — $1,250</option>
+            <option value="Community Sponsor">Community Sponsor — $500</option>
+            <option value="After Party">After Party Only — $45</option>
+          </select>
+        </div>
+        <div class="fgrp"><label class="flabel">Quantity</label><input class="finput" type="number" id="a-qty" value="1" min="1" max="100"></div>
+      </div>
+      <div class="bwrap"><button class="btn btn-gold" onclick="createTickets()">✦ Create Tickets</button></div>
+    </div>
+    <div class="spacer"></div>
+  </div>
+</div>
+
+<!-- ═══ TICKET DETAIL ═══ -->
+<div class="screen" id="s-tdetail">
+  <div class="hdr"><button class="back" onclick="go('s-admin')">‹</button><div class="hdr-t">Ticket Detail</div></div>
+  <div class="scroll" id="tdetail-content"></div>
+</div>
+
+<!-- ═══ REGISTER ═══ -->
+<div class="screen" id="s-register">
+  <div class="hdr"><button class="back" onclick="go('s-home')">‹</button><div class="hdr-t">Seller Registration</div></div>
+  <div class="scroll">
+    <div style="padding:18px 16px 0" class="reg-hero">
+      <div class="reg-icon">📋</div>
+      <div class="reg-title">Join the Team</div>
+      <div class="reg-sub">Register as a seller and instantly receive <strong style="color:var(--gold)">10 tickets</strong> to sell for Sneaker Ball 2026.</div>
+    </div>
+    <div class="fsec">
+      <div class="fgrp"><label class="flabel">First Name</label><input class="finput" type="text" id="reg-fname" placeholder="Marcus"></div>
+      <div class="fgrp"><label class="flabel">Last Name</label><input class="finput" type="text" id="reg-lname" placeholder="Johnson"></div>
+      <div class="fgrp"><label class="flabel">Phone</label><input class="finput" type="tel" id="reg-phone" placeholder="615-000-0000"></div>
+      <div class="fgrp"><label class="flabel">Email</label><input class="finput" type="email" id="reg-email" placeholder="you@email.com"></div>
+    </div>
+    <div class="bwrap">
+      <button class="btn btn-gold" onclick="registerSeller()">Register & Get My 10 Tickets ›</button>
+    </div>
+    <div style="text-align:center;padding:12px 16px 0;font-size:11px;color:var(--muted)">G Men of Nashville · EIN 33-2049964 · gmenofnashville.github.io/sneaker-ball-2026</div>
+    <div class="spacer"></div>
+  </div>
+</div>
+
+<!-- ═══ SELLER ═══ -->
+<div class="screen" id="s-seller">
+  <div class="hdr"><button class="back" onclick="go('s-home')">‹</button><div class="hdr-t">Seller Dashboard</div></div>
+  <div id="seller-login">
+    <div class="fsec" style="margin-top:8px">
+      <div class="fgrp"><label class="flabel">Your Last Name</label><input class="finput" type="text" id="sl-name" placeholder="Johnson"></div>
+    </div>
+    <div class="bwrap">
+      <button class="btn btn-gold" onclick="sellerLogin()">Find My Tickets ›</button>
+      <button class="btn btn-s" onclick="go('s-register')" style="font-size:13px">New Seller? Register Here</button>
+    </div>
+  </div>
+  <div id="seller-dash" style="display:none">
+    <div class="allot-card" id="allot-card"></div>
+    <div class="tabs" style="margin-top:10px">
+      <button class="tab on" onclick="sTab('avail',this)">Available</button>
+      <button class="tab" onclick="sTab('sold',this)">Sold</button>
+    </div>
+    <div class="scroll">
+      <div id="st-avail"><div class="list" id="s-avail-list"></div></div>
+      <div id="st-sold" style="display:none"><div class="list" id="s-sold-list"></div></div>
+      <div class="spacer"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ASSIGN ═══ -->
+<div class="screen" id="s-assign">
+  <div class="hdr"><button class="back" id="assign-back" onclick="go('s-seller')">‹</button><div class="hdr-t">Assign Ticket</div></div>
+  <div class="scroll">
+    <div id="assign-preview"></div>
+    <div class="fsec">
+      <div class="fgrp"><label class="flabel">Guest First Name</label><input class="finput" type="text" id="as-fname" placeholder="First name"></div>
+      <div class="fgrp"><label class="flabel">Guest Last Name</label><input class="finput" type="text" id="as-lname" placeholder="Last name"></div>
+      <div class="fgrp"><label class="flabel">Email</label><input class="finput" type="email" id="as-email" placeholder="guest@email.com"></div>
+      <div class="fgrp"><label class="flabel">Phone</label><input class="finput" type="tel" id="as-phone" placeholder="615-000-0000"></div>
+    </div>
+    <div class="bwrap">
+      <button class="btn btn-gold" onclick="doAssign()">Assign & Mark Sold ✓</button>
+      <button class="btn btn-s" id="assign-cancel" onclick="go('s-seller')">Cancel</button>
+    </div>
+    <div class="spacer"></div>
+  </div>
+</div>
+
+<!-- ═══ GUEST ═══ -->
+<div class="screen" id="s-guest">
+  <div class="hdr"><button class="back" onclick="go('s-home')">‹</button><div class="hdr-t">My Ticket</div></div>
+  <div class="tabs">
+    <button class="tab on" onclick="gTab('find',this)">Find Ticket</button>
+    <button class="tab" onclick="gTab('buy',this)">Buy Ticket</button>
+    <button class="tab" onclick="gTab('ap',this)" style="border:1px solid var(--purple)33">🎵 After Party</button>
+  </div>
+
+  <!-- FIND -->
+  <div id="gt-find" class="scroll">
+    <div class="fsec" style="margin-top:6px">
+      <div class="fgrp"><label class="flabel">Your Last Name</label><input class="finput" type="text" id="g-search" placeholder="Johnson"></div>
+    </div>
+    <div class="bwrap"><button class="btn btn-gold" onclick="findTicket()">Find My Ticket 🔍</button></div>
+    <div id="g-result"></div>
+    <div class="spacer"></div>
+  </div>
+
+  <!-- BUY MAIN TICKET -->
+  <div id="gt-buy" style="display:none" class="scroll">
+    <div class="section-label">Choose Your Ticket</div>
+    <div style="padding:8px 16px 0">
+      <div class="type-card sel" id="tc-Individual" onclick="selType('Individual',150)">
+        <div><div class="ct">🎟 Individual</div><div class="cs">1 seat · Dinner + After Party · $150</div></div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px"><div style="font-size:16px;font-weight:700;color:var(--gold)">$150</div><div class="tcheck">✓</div></div>
+      </div>
+      <div class="type-card" id="tc-Table" onclick="selType('Table',1250)">
+        <div><div class="ct">🪑 Table of 10</div><div class="cs">Reserved table · Best value · $1,250</div></div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px"><div style="font-size:16px;font-weight:700;color:var(--gold)">$1,250</div><div class="tcheck"></div></div>
+      </div>
+      <div class="type-card" id="tc-Community Sponsor" onclick="selType('Community Sponsor',500)">
+        <div><div class="ct">💛 Community Sponsor</div><div class="cs">Support the mission + attend · $500</div></div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px"><div style="font-size:16px;font-weight:700;color:var(--gold)">$500</div><div class="tcheck"></div></div>
+      </div>
+    </div>
+    <div class="section-label">Your Info</div>
+    <div class="fsec" style="margin-top:6px">
+      <div class="fgrp"><label class="flabel">Full Name</label><input class="finput" type="text" id="b-name" placeholder="Marcus Johnson"></div>
+      <div class="fgrp"><label class="flabel">Email</label><input class="finput" type="email" id="b-email" placeholder="you@email.com"></div>
+    </div>
+    <div class="section-label">How Would You Like to Pay?</div>
+    <div style="padding:8px 16px 0">
+      <div class="pay-method-row" id="main-pay-method">
+        <div class="pay-opt" id="pm-pp" onclick="selectPayMethod('pp')">
+          <div class="pay-opt-icon">🔵</div>
+          <div class="pay-opt-label">PayPal</div>
+        </div>
+        <div class="pay-opt sel-ca" id="pm-ca" onclick="selectPayMethod('ca')">
+          <div class="pay-opt-icon">💚</div>
+          <div class="pay-opt-label">Cash App</div>
+        </div>
+      </div>
+    </div>
+    <div class="bwrap">
+      <button class="btn btn-ca" id="buy-btn-ca" onclick="goPayCA()">
+        Pay <span style="background:#fff;color:var(--cashapp);border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;margin:0 2px">$</span> Cash App · $150
+      </button>
+      <button class="btn btn-pp" id="buy-btn-pp" style="display:none" onclick="goPayPP()">
+        Pay with <span style="background:#fff;color:#003087;font-weight:800;font-size:11px;padding:2px 5px;border-radius:4px;margin:0 2px">Pay<span style="color:#009cde">Pal</span></span> · $150
+      </button>
+      <div id="pp-confirm" style="display:none">
+        <div class="pay-status"><span style="font-size:18px">✅</span><div><div class="pay-status-t">Payment Sent via PayPal</div><div style="font-size:11px;color:var(--muted);margin-top:1px">Tap below to get your ticket</div></div></div>
+        <button class="btn btn-green" onclick="confirmPayment('pp')">Get My Ticket ›</button>
+      </div>
+      <div id="ca-confirm" style="display:none">
+        <div class="pay-status ca"><span style="font-size:18px">💚</span><div><div class="pay-status-t ca">Sent via Cash App?</div><div style="font-size:11px;color:var(--muted);margin-top:1px">Tap below once payment is sent to <b style="color:var(--cashapp)">$GmenofNashville</b></div></div></div>
+        <button class="btn btn-ca" onclick="confirmPayment('ca')">Confirm & Get Ticket ›</button>
+      </div>
+    </div>
+    <div style="text-align:center;padding:10px 16px 0;font-size:10px;color:#444">Secure · Tax-deductible · EIN 33-2049964 · gmenofnashville.github.io/sneaker-ball-2026</div>
+    <div class="spacer"></div>
+  </div>
+
+  <!-- AFTER PARTY TAB -->
+  <div id="gt-ap" style="display:none" class="scroll">
+    <div style="margin:14px 16px 0;background:linear-gradient(135deg,#0A0016,#110020);border:1px solid var(--purple)33;border-radius:var(--r);padding:16px;text-align:center">
+      <div style="font-size:32px;margin-bottom:6px">🎵</div>
+      <div style="font-family:var(--font-d);font-size:22px;color:var(--purple)">After Party</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px">Analog Room · 9:00 PM · April 11</div>
+      <div style="font-family:var(--font-d);font-size:28px;color:var(--purple);margin-top:8px">$45</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px">Cash App only · <span style="color:var(--cashapp)">$GmenofNashville</span></div>
+    </div>
+    <div class="section-label">Your Info</div>
+    <div class="fsec" style="margin-top:6px">
+      <div class="fgrp"><label class="flabel">Full Name</label><input class="finput" type="text" id="ap-name" placeholder="Marcus Johnson"></div>
+      <div class="fgrp"><label class="flabel">Email</label><input class="finput" type="email" id="ap-email" placeholder="you@email.com"></div>
+    </div>
+    <div class="section-label">Payment — Cash App Only</div>
+    <div style="padding:10px 16px 0">
+      <div style="background:var(--s2);border:1px solid var(--cashapp)33;border-radius:var(--r);padding:14px;display:flex;align-items:center;gap:12px">
+        <div style="width:44px;height:44px;background:var(--cashapp);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#fff;flex-shrink:0">$</div>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--cashapp)">$GmenofNashville</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Send $45 · Add "After Party" in note</div>
+        </div>
+        <div style="margin-left:auto">
+          <img src="/mnt/user-data/uploads/1000076080.jpg" style="width:52px;height:52px;border-radius:8px;object-fit:cover" onerror="this.style.display='none'">
+        </div>
+      </div>
+    </div>
+    <div class="bwrap">
+      <button class="btn btn-ca" onclick="goPayCA_AP()">
+        Open Cash App · $45
+      </button>
+      <div id="ap-confirm" style="display:none">
+        <div class="pay-status ca"><span style="font-size:18px">💚</span><div><div class="pay-status-t ca">Payment Sent?</div><div style="font-size:11px;color:var(--muted);margin-top:1px">Confirm to get your After Party ticket</div></div></div>
+        <button class="btn btn-purple" onclick="confirmPayment('ap')">Confirm · Get After Party Ticket ›</button>
+      </div>
+    </div>
+    <div style="text-align:center;padding:10px 16px 0;font-size:10px;color:#444">After Party only · Analog Room · 9:00 PM</div>
+    <div class="spacer"></div>
+  </div>
+</div>
+
+<!-- ═══ QR CODE ═══ -->
+<div class="screen" id="s-qr">
+  <div class="hdr"><button class="back" onclick="go('s-home')">‹</button><div class="hdr-t">Registration QR</div></div>
+  <div class="scroll">
+    <div class="qr-hero" style="padding-top:14px">
+      <div style="font-size:13px;color:var(--muted)">Scan to register as a ticket seller</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:2px">Get 10 tickets instantly</div>
+      <div class="qr-frame"><div id="qr-canvas"></div></div>
+      <div style="font-size:13px;font-weight:600;color:var(--gold)">G Men of Nashville</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:3px">3rd Annual Sneaker Ball · April 11, 2026</div>
+      <div style="font-size:12px;color:var(--gold);margin-top:6px;font-weight:600">gmenofnashville.github.io/sneaker-ball-2026</div>
+    </div>
+    <div class="bwrap">
+      <div class="share-row">
+        <button class="share-btn" onclick="copyLink()">🔗 Copy Link</button>
+        <button class="share-btn" onclick="shareNative()">📤 Share</button>
+        <button class="share-btn" onclick="window.print()">🖨 Print</button>
+      </div>
+      <button class="btn btn-gold" onclick="go('s-register')">Register Now ›</button>
+    </div>
+    <div class="divider"></div>
+    <div style="padding:12px 16px;font-size:12px;color:var(--muted);line-height:1.7">
+      <strong style="color:var(--text)">How it works</strong><br>
+      1. Share this QR or <b style="color:var(--gold)">gmenofnashville.github.io/sneaker-ball-2026</b> with potential sellers<br>
+      2. They scan → enter their info → get 10 tickets instantly<br>
+      3. Sellers assign tickets to guests they recruit<br>
+      4. Guests search last name to find their ticket
+    </div>
+    <div class="spacer"></div>
+  </div>
+</div>
+
+<!-- ═══ SOCIAL SHARE ═══ -->
+<div class="screen" id="s-social">
+  <div class="hdr"><button class="back" onclick="go('s-home')">‹</button><div class="hdr-t">Share to Social</div></div>
+  <div class="plat-tab-row">
+    <button class="plat-tab on" onclick="socialTab('ig',this)">Instagram</button>
+    <button class="plat-tab" onclick="socialTab('fb',this)">Facebook</button>
+    <button class="plat-tab" onclick="socialTab('tw',this)">X / Twitter</button>
+    <button class="plat-tab" onclick="socialTab('txt',this)">Text / SMS</button>
+  </div>
+  <div class="scroll">
+    <!-- AD COPY CARDS -->
+    <div id="social-ig">
+      <div class="ad-copy-box">
+        <div class="ad-copy-label">📸 Instagram Caption <button class="copy-chip" onclick="copyAd('ig1')">Copy</button></div>
+        <div class="ad-copy-text" id="ig1">👟 This is YOUR night, Nashville.
+
+April 11. The Hutton Hotel. The 3rd Annual Sneaker Ball.
+
+Lace up your flyest kicks, put on your finest fit, and walk into a room full of people who actually give back.
+
+Here's what your ticket does:
+📚 Puts books in the hands of K–3 kids across Nashville
+🚲 Funds the Read & Ride program — kids earn bikes for reading
+🏅 Keeps 2,000+ reading milestone medals coming
+💡 Changes the trajectory of a child's entire life
+
+42,000+ books read. 1,132 students served. All because this community shows up.
+
+Now it's your turn.
+
+🎟 Individual — $150 (dinner + show)
+🪑 Table of 10 — $1,250 (bring the crew)
+💛 Community Sponsor — $500 (be the change)
+🎵 After Party @ Analog Room — $45 (Cash App only)
+
+💚 Cash App: $GmenofNashville
+🔗 Link in bio → gmenofnashville.github.io/sneaker-ball-2026
+
+#SneakerBall2026 #GMenOfNashville #Nashville #ReadAndRide #BlackExcellence #NashvilleEvents #SneakerCulture #GiveBack #LiteracyMatters #CommunityOverEverything</div>
+      </div>
+      <div class="ad-copy-box">
+        <div class="ad-copy-label">📸 Instagram Story Script <button class="copy-chip" onclick="copyAd('ig2')">Copy</button></div>
+        <div class="ad-copy-text" id="ig2">— SLIDE 1 —
+Big text, dark background, gold font:
+"Your sneakers have never had this much purpose."
+
+— SLIDE 2 —
+"3rd Annual Sneaker Ball
+Saturday, April 11, 2026
+The Hutton Hotel · Nashville"
+[Add location sticker]
+
+— SLIDE 3 —
+"Last year we helped kids read 42,000+ books.
+This year we go bigger."
+[Add a kids reading photo or G Men graphic]
+
+— SLIDE 4 —
+"Dress up. Dress fly.
+Do something that matters."
+[Poll sticker: "You coming?" YES 👟 / MAYBE 🤔]
+
+— SLIDE 5 —
+"Get your ticket NOW 👇"
+gmenofnashville.github.io/sneaker-ball-2026
+Cash App: $GmenofNashville
+[Add countdown timer sticker to April 11]
+
+— SLIDE 6 —
+"Tag someone who needs to be in the room."
+[Swipe up or link sticker]</div>
+      </div>
+    </div>
+
+    <div id="social-fb" style="display:none">
+      <div class="ad-copy-box">
+        <div class="ad-copy-label">📘 Facebook Post <button class="copy-chip" onclick="copyAd('fb1')">Copy</button></div>
+        <div class="ad-copy-text" id="fb1">Nashville — we built something real, and April 11 is when we celebrate it. 👟
+
+The G Men of Nashville invite you to the 3rd Annual Sneaker Ball — Saturday, April 11, 2026, at The Hutton Hotel.
+
+This is a black-tie gala. With sneakers. Because in this community, we keep it elegant AND authentic.
+
+But here's what it's really about:
+
+Every single ticket sold funds the Read & Ride literacy program inside Metro Nashville Public Schools. Last year, that meant:
+✅ 42,000+ books read by K–3 students
+✅ 1,132 children served across 4 schools
+✅ 64 bicycles awarded to top readers
+✅ 2,000+ reading milestone medals earned
+
+When kids see that learning leads to recognition — and community shows up for them — everything changes.
+
+Your ticket is that change.
+
+🎟 Individual Ticket — $150 | Dinner, show, and the energy of a room full of purpose
+🪑 Table of 10 — $1,250 | Perfect for businesses, organizations & crews
+💛 Community Sponsor — $500 | Maximum impact, full recognition
+🎵 After Party (Analog Room, 9PM) — $45 | Cash App only
+
+How to get yours:
+📱 Cash App: $GmenofNashville
+💻 Online: gmenofnashville.github.io/sneaker-ball-2026
+📞 Questions: 615.788.1379
+📧 info@nashvillegmen.org
+
+Tag a friend who needs to be in that room. 👇
+This is what Nashville looks like when it moves together.</div>
+      </div>
+    </div>
+
+    <div id="social-tw" style="display:none">
+      <div class="ad-copy-box">
+        <div class="ad-copy-label">🐦 X / Twitter Thread <button class="copy-chip" onclick="copyAd('tw1')">Copy</button></div>
+        <div class="ad-copy-text" id="tw1">1/ Nashville. April 11. The Hutton Hotel.
+
+The 3rd Annual Sneaker Ball by @GmenNashville is not just a party — it's a proof of concept. A whole community, dressed up, showing out, and funding futures. 🧵👟
+
+2/ Here's what your ticket actually funds:
+
+📚 42,000+ books read in K–3 classrooms
+🚲 64 bikes awarded to top readers
+🏅 2,000+ milestone medals earned
+👦🏾 1,132 students across 4 Nashville schools
+
+One night. Real impact.
+
+3/ Ticket options:
+🎟 Individual — $150 (dinner + event)
+🪑 Table of 10 — $1,250 (bring everyone)
+💛 Community Sponsor — $500
+🎵 After Party only — $45 (Cash App only)
+
+4/ Pay your way:
+💚 Cash App: $GmenofNashville
+🔗 gmenofnashville.github.io/sneaker-ball-2026
+
+April 11 · The Hutton Hotel · Nashville
+Dinner 7:30 PM · After Party 9PM at Analog Room
+
+5/ RT if you're coming or know someone who should be. 🔁
+
+Nashville doesn't wait for change. Nashville IS the change.
+
+#SneakerBall2026 #GMenOfNashville #ReadAndRide #Nashville</div>
+      </div>
+    </div>
+
+    <div id="social-txt" style="display:none">
+      <div class="ad-copy-box">
+        <div class="ad-copy-label">💬 Text Message (Short) <button class="copy-chip" onclick="copyAd('txt1')">Copy</button></div>
+        <div class="ad-copy-text" id="txt1">Aye — G Men of Nashville Sneaker Ball is April 11 at The Hutton Hotel in Nashville 👟🔥 Dress up, rock your freshest kicks, and support kids' literacy while you're at it. $150 for dinner, $45 for just the after party (Cash App only). Get your ticket: gmenofnashville.github.io/sneaker-ball-2026 or Cash App $GmenofNashville. You sliding or what?</div>
+      </div>
+      <div class="ad-copy-box">
+        <div class="ad-copy-label">💬 Group Chat Blast <button class="copy-chip" onclick="copyAd('txt2')">Copy</button></div>
+        <div class="ad-copy-text" id="txt2">📣 Nashville fam, mark April 11 RIGHT NOW.
+
+3rd Annual Sneaker Ball · The Hutton Hotel
+Hosted by G Men of Nashville 👟✨
+
+🍽 Dinner 7:30 PM · 🎵 After Party 9 PM @ Analog Room
+
+Ticket prices:
+🎟 Individual — $150
+🪑 Table of 10 — $1,250 (let's get one!)
+💛 Sponsor — $500
+🎵 After Party only — $45
+
+💚 Cash App: $GmenofNashville
+🔗 gmenofnashville.github.io/sneaker-ball-2026
+
+Every ticket funds reading programs for kids in Nashville schools. This one means something. Who's in? Drop a 👟 below!</div>
+      </div>
+    </div>
+
+    <!-- DIRECT SHARE BUTTONS -->
+    <div class="section-label">Open & Share Directly</div>
+    <div class="platform-row">
+      <div class="plat-btn" onclick="sharePlatform('instagram')"><span class="pi">📸</span>Instagram</div>
+      <div class="plat-btn" onclick="sharePlatform('facebook')"><span class="pi">📘</span>Facebook</div>
+      <div class="plat-btn" onclick="sharePlatform('twitter')"><span class="pi">🐦</span>X / Twitter</div>
+      <div class="plat-btn" onclick="sharePlatform('sms')"><span class="pi">💬</span>Text</div>
+    </div>
+    <div class="bwrap">
+      <button class="btn btn-purple" onclick="shareNativeAll()">📤 Native Share (All Apps)</button>
+    </div>
+    <div class="spacer"></div>
+  </div>
+</div>
+
+<!-- ═══ SUCCESS ═══ -->
+<div class="screen suc-screen" id="s-success">
+  <div class="suc-icon" id="suc-icon">🎉</div>
+  <div class="suc-title" id="suc-title">You're In!</div>
+  <div class="suc-sub" id="suc-sub">Confirmed.</div>
+  <div id="suc-tkt" style="width:100%;margin-top:16px"></div>
+  <div id="suc-count"></div>
+  <div style="width:100%;margin-top:16px;display:flex;flex-direction:column;gap:9px">
+    <button class="btn btn-gold" id="suc-primary" onclick="go('s-home')">Done</button>
+    <button class="btn btn-purple" onclick="go('s-social')" style="font-size:13px">✨ Share to Social Media</button>
+    <button class="btn btn-s" id="suc-secondary" style="display:none">Back to Dashboard</button>
+  </div>
+</div>
+
+<!-- ═══ MODAL ═══ -->
+<div class="overlay" id="modal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-t" id="modal-t">Confirm</div>
+    <div class="modal-s" id="modal-s">Are you sure?</div>
+    <div style="display:flex;flex-direction:column;gap:9px">
+      <button class="btn btn-gold" id="modal-ok">Confirm</button>
+      <button class="btn btn-s" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════
+// DATA
+// ══════════════════════════════════════
+const PIN = '1234';
+// ⚠️ UPDATE THIS after you create your GitHub repo:
+// Format: https://YOUR-GITHUB-USERNAME.github.io/sneaker-ball-2026
+const SHORT_LINK = 'https://gmenofnashville.github.io/sneaker-ball-2026';
+const CASHAPP_TAG = '$GmenofNashville';
+const CASHAPP_URL = 'https://cash.app/$GmenofNashville';
+
+const PAYPAL = {
+  'Individual':        'https://www.paypal.com/ncp/payment/SJ7JWJW475E38',
+  'Table':             'https://www.paypal.com/ncp/payment/W2SN74SVPL52G',
+  'Community Sponsor': 'https://www.paypal.com/ncp/payment/TFFX42HSYPWT4',
+};
+const PRICES = { 'Individual':150, 'Table':1250, 'Community Sponsor':500, 'After Party':45 };
+const EMOJI  = { 'Individual':'🎟', 'Table':'🪑', 'Community Sponsor':'💛', 'After Party':'🎵' };
+
+let tickets = [
+  mk('SB001','Individual'), mk('SB002','Individual'), mk('SB003','Individual'),
+  mk('SB004','Table'), mk('SB005','Community Sponsor'), mk('SB006','After Party'),
+];
+tickets[3].status='sold'; tickets[3].assigned={fname:'Darius',lname:'Wright',email:'d.wright@email.com',phone:'615-555-0101',via:'paypal'};
+
+let sellers=[], tc=7, sc=1;
+let activeSeller=null, assignId=null;
+let selType_='Individual', selPrice_=150;
+let payMethod='ca'; // default cash app
+let pinVal='', modalCb=null, qrBuilt=false;
+
+function mk(id,type){return{id,type,status:'available',assigned:null,created:Date.now(),sellerId:null}}
+
+// ══════════════════════════════════════
+// NAV
+// ══════════════════════════════════════
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const el=document.getElementById(id); el.classList.add('active'); el.scrollTop=0;
+  if(id==='s-admin')renderAdmin();
+  if(id==='s-seller')renderSellerView();
+  if(id==='s-qr')buildQR();
+}
+function goPin(){pinVal='';updateDots();document.getElementById('pin-err').style.display='none';go('s-pin');}
+
+// ══════════════════════════════════════
+// COUNTDOWN
+// ══════════════════════════════════════
+function renderCD(){
+  const ev=new Date('2026-04-11T19:30:00'),diff=ev-new Date();
+  if(diff<=0){document.getElementById('cd').innerHTML='<div style="color:var(--gold);font-weight:600">🎉 Tonight!</div>';return;}
+  const d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);
+  document.getElementById('cd').innerHTML=[{n:d,l:'Days'},{n:h,l:'Hrs'},{n:m,l:'Min'},{n:s,l:'Sec'}]
+    .map(x=>`<div class="cd-box"><div class="cd-n">${String(x.n).padStart(2,'0')}</div><div class="cd-l">${x.l}</div></div>`).join('');
+}
+renderCD(); setInterval(renderCD,1000);
+
+// ══════════════════════════════════════
+// PIN
+// ══════════════════════════════════════
+function pin(v){
+  if(v==='clear')pinVal=''; else if(v==='del')pinVal=pinVal.slice(0,-1); else if(pinVal.length<4)pinVal+=v;
+  updateDots();
+  if(pinVal.length===4) setTimeout(()=>{
+    if(pinVal===PIN){pinVal='';updateDots();go('s-admin');}
+    else{document.getElementById('pin-err').style.display='block';pinVal='';updateDots();}
+  },200);
+}
+function updateDots(){for(let i=0;i<4;i++) document.getElementById('pd'+i).classList.toggle('on',i<pinVal.length);}
+
+// ══════════════════════════════════════
+// ADMIN
+// ══════════════════════════════════════
+function renderAdmin(){
+  const sold=tickets.filter(t=>t.status==='sold').length;
+  const rev=tickets.filter(t=>t.status==='sold').reduce((s,t)=>s+PRICES[t.type],0);
+  const avail=tickets.filter(t=>t.status==='available').length;
+  document.getElementById('admin-stats').innerHTML=[
+    {n:tickets.length,l:'Total',c:'var(--gold)'},{n:sold,l:'Sold',c:'var(--green)'},
+    {n:avail,l:'Open',c:'var(--blue)'},{n:'$'+rev.toLocaleString(),l:'Revenue',c:'var(--gold)'}
+  ].map(x=>`<div class="stat"><div class="stat-n" style="color:${x.c};font-size:${typeof x.n==='string'?'15px':'20px'}">${x.n}</div><div class="stat-l">${x.l}</div></div>`).join('');
+  renderATickets();
+}
+function aTab(tab,btn){
+  ['tickets','sellers','guests','add'].forEach(t=>document.getElementById('at-'+t).style.display=t===tab?'block':'none');
+  document.querySelectorAll('#s-admin .tab').forEach(b=>b.classList.remove('on')); btn.classList.add('on');
+  if(tab==='tickets')renderATickets(); if(tab==='sellers')renderASellers(); if(tab==='guests')renderAGuests();
+}
+function renderATickets(){
+  const l=document.getElementById('a-tlist');
+  if(!tickets.length){l.innerHTML='<div style="text-align:center;padding:32px;color:var(--muted)">No tickets yet</div>';return;}
+  l.innerHTML=tickets.map(t=>`<div class="card fade-in" onclick="openTD('${t.id}')"><div class="crow"><div><div class="ct">${EMOJI[t.type]} ${t.id}</div><div class="cs">${t.type}${t.assigned?' · '+t.assigned.fname+' '+t.assigned.lname:''}</div></div><div class="badge ${t.status==='sold'?'bg':'bb'}">${t.status==='sold'?'✓ Sold':'Open'}</div></div></div>`).join('');
+}
+function renderASellers(){
+  const l=document.getElementById('a-slist');
+  if(!sellers.length){l.innerHTML='<div style="text-align:center;padding:32px;color:var(--muted)">No sellers yet. Share the QR!</div>';return;}
+  l.innerHTML=sellers.map(s=>{const myT=tickets.filter(t=>t.sellerId===s.id),mySold=myT.filter(t=>t.status==='sold').length;
+    return`<div class="card fade-in"><div class="crow"><div><div class="ct">${s.fname} ${s.lname}</div><div class="cs">${s.email} · ${s.phone}</div></div><div class="badge bgo">${mySold}/${myT.length}</div></div><div class="allot-bar-wrap" style="margin-top:8px"><div class="allot-bar" style="width:${myT.length?mySold/myT.length*100:0}%"></div></div></div>`;
+  }).join('');
+}
+function renderAGuests(){
+  const sold=tickets.filter(t=>t.status==='sold'&&t.assigned),l=document.getElementById('a-glist');
+  if(!sold.length){l.innerHTML='<div style="text-align:center;padding:32px;color:var(--muted)">No guests yet</div>';return;}
+  l.innerHTML=sold.map(t=>`<div class="card fade-in"><div class="crow"><div><div class="ct">${t.assigned.fname} ${t.assigned.lname}</div><div class="cs">${t.id} · ${t.assigned.email} · <span style="color:${t.assigned.via==='ca'?'var(--cashapp)':'#009cde'}">${t.assigned.via==='ca'?'Cash App':'PayPal'}</span></div></div><div class="badge ${t.type==='After Party'?'bpu':'bgo'}">${EMOJI[t.type]}</div></div></div>`).join('');
+}
+function createTickets(){
+  const type=document.getElementById('a-type').value,qty=parseInt(document.getElementById('a-qty').value)||1;
+  for(let i=0;i<qty;i++) tickets.push(mk('SB'+String(tc++).padStart(3,'0'),type));
+  showModal('✅ Created!',`${qty} ${type} ticket${qty>1?'s':''} added.`,()=>aTab('tickets',document.querySelectorAll('#s-admin .tab')[0]),'View');
+}
+function openTD(id){
+  const t=tickets.find(x=>x.id===id),sel=t.sellerId?sellers.find(s=>s.id===t.sellerId):null;
+  document.getElementById('tdetail-content').innerHTML=`${buildTkt(t)}
+    ${sel?`<div class="fsec" style="margin-top:12px"><label class="flabel">Assigned Seller</label><div class="card" style="cursor:default"><div class="ct">${sel.fname} ${sel.lname}</div><div class="cs">${sel.email}</div></div></div>`:''}
+    <div class="bwrap" style="margin-top:14px">${t.status==='available'?`<button class="btn btn-gold" onclick="adminAssign('${t.id}')">Assign to Guest</button><button class="btn btn-red" onclick="delTkt('${t.id}')">Delete</button>`:`<button class="btn btn-red" onclick="unassign('${t.id}')">Unassign Guest</button>`}</div>
+    <div class="spacer"></div>`;
+  go('s-tdetail');
+}
+function adminAssign(id){assignId=id;document.getElementById('assign-preview').innerHTML=buildTkt(tickets.find(x=>x.id===id));document.getElementById('assign-back').setAttribute('onclick',"go('s-admin')");document.getElementById('assign-cancel').setAttribute('onclick',"go('s-admin')");['as-fname','as-lname','as-email','as-phone'].forEach(i=>document.getElementById(i).value='');go('s-assign');}
+function delTkt(id){showModal('Delete Ticket','Permanently removes this ticket.',()=>{tickets=tickets.filter(t=>t.id!==id);go('s-admin');},'Delete');}
+function unassign(id){showModal('Unassign?','Ticket becomes available again.',()=>{const t=tickets.find(x=>x.id===id);t.status='available';t.assigned=null;go('s-admin');},'Unassign');}
+
+// ══════════════════════════════════════
+// EXPORT
+// ══════════════════════════════════════
+function exportCSV(){
+  const rows=[['ID','Type','Status','First','Last','Email','Phone','Payment']];
+  tickets.forEach(t=>rows.push([t.id,t.type,t.status,t.assigned?t.assigned.fname:'',t.assigned?t.assigned.lname:'',t.assigned?t.assigned.email:'',t.assigned?t.assigned.phone:'',t.assigned?t.assigned.via:'']));
+  const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(rows.map(r=>r.map(v=>`"${v}"`).join(',')).join('\n'));a.download='SneakerBall2026.csv';a.click();
+}
+function copyGuestList(){
+  const sold=tickets.filter(t=>t.status==='sold'&&t.assigned);
+  if(!sold.length){alert('No guests yet.');return;}
+  navigator.clipboard.writeText(sold.map(t=>`${t.assigned.fname} ${t.assigned.lname} · ${t.id} · ${t.assigned.email} · ${t.assigned.via}`).join('\n')).then(()=>alert(`Copied ${sold.length} guests!`));
+}
+
+// ══════════════════════════════════════
+// SELLER REGISTRATION
+// ══════════════════════════════════════
+function registerSeller(){
+  const fname=document.getElementById('reg-fname').value.trim(),lname=document.getElementById('reg-lname').value.trim();
+  const phone=document.getElementById('reg-phone').value.trim(),email=document.getElementById('reg-email').value.trim();
+  if(!fname||!lname){alert('Please enter your name.');return;}
+  const sid='SEL'+String(sc++).padStart(3,'0'),ticketIds=[];
+  for(let i=0;i<10;i++){const nid='SB'+String(tc++).padStart(3,'0');const t=mk(nid,'Individual');t.sellerId=sid;tickets.push(t);ticketIds.push(nid);}
+  sellers.push({id:sid,fname,lname,phone,email,ticketIds,registered:Date.now()});
+  activeSeller=sid;
+  showSuccess('🎉',`Welcome, ${fname}!`,`Registered as Sneaker Ball seller. 10 tickets assigned to you.`,'','Go to Dashboard',()=>go('s-seller'));
+}
+
+// ══════════════════════════════════════
+// SELLER DASH
+// ══════════════════════════════════════
+function renderSellerView(){
+  if(activeSeller){document.getElementById('seller-login').style.display='none';document.getElementById('seller-dash').style.display='block';renderSellerDash();}
+  else{document.getElementById('seller-login').style.display='block';document.getElementById('seller-dash').style.display='none';}
+}
+function sellerLogin(){
+  const name=document.getElementById('sl-name').value.trim().toLowerCase();
+  const s=sellers.find(x=>x.lname.toLowerCase()===name);
+  if(!s){alert('No seller found. Please register first.');return;}
+  activeSeller=s.id;document.getElementById('seller-login').style.display='none';document.getElementById('seller-dash').style.display='block';renderSellerDash();
+}
+function renderSellerDash(){
+  const s=sellers.find(x=>x.id===activeSeller);if(!s)return;
+  const myT=tickets.filter(t=>t.sellerId===s.id),sold=myT.filter(t=>t.status==='sold').length;
+  document.getElementById('allot-card').innerHTML=`<div class="allot-row"><div><div class="allot-label">Seller</div><div style="font-size:15px;font-weight:600;margin-top:2px">${s.fname} ${s.lname}</div></div><div class="allot-val">${sold}/${myT.length}</div></div><div class="allot-bar-wrap"><div class="allot-bar" style="width:${myT.length?sold/myT.length*100:0}%"></div></div><div style="display:flex;justify-content:space-between;margin-top:5px"><div style="font-size:10px;color:var(--muted)">${myT.length-sold} left to sell</div><div style="font-size:10px;color:var(--gold)">$${(sold*150).toLocaleString()} generated</div></div>`;
+  renderSAvail();renderSSold();
+}
+function sTab(tab,btn){document.getElementById('st-avail').style.display=tab==='avail'?'block':'none';document.getElementById('st-sold').style.display=tab==='sold'?'block':'none';document.querySelectorAll('#seller-dash .tab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+function renderSAvail(){
+  const s=sellers.find(x=>x.id===activeSeller),avail=tickets.filter(t=>t.sellerId===s.id&&t.status==='available'),l=document.getElementById('s-avail-list');
+  if(!avail.length){l.innerHTML='<div style="text-align:center;padding:32px;color:var(--muted)">🎉 All sold! Great work!</div>';return;}
+  l.innerHTML=avail.map(t=>`<div class="card fade-in" onclick="startSell('${t.id}')"><div class="crow"><div><div class="ct">${EMOJI[t.type]} ${t.type}</div><div class="cs">ID: ${t.id}</div></div><div style="text-align:right"><div style="font-size:15px;font-weight:700;color:var(--gold)">$${PRICES[t.type]}</div><div style="font-size:10px;color:var(--blue);margin-top:2px">Tap to sell</div></div></div></div>`).join('');
+}
+function renderSSold(){
+  const s=sellers.find(x=>x.id===activeSeller),sold=tickets.filter(t=>t.sellerId===s.id&&t.status==='sold'),l=document.getElementById('s-sold-list');
+  if(!sold.length){l.innerHTML='<div style="text-align:center;padding:32px;color:var(--muted)">No sales yet</div>';return;}
+  l.innerHTML=sold.map(t=>`<div class="card fade-in"><div class="crow"><div><div class="ct">${t.assigned.fname} ${t.assigned.lname}</div><div class="cs">${t.id} · <span style="color:${t.assigned.via==='ca'?'var(--cashapp)':'#009cde'}">${t.assigned.via==='ca'?'Cash App':'PayPal'}</span></div></div><div class="badge bg">✓ Sold</div></div></div>`).join('');
+}
+function startSell(id){assignId=id;document.getElementById('assign-preview').innerHTML=buildTkt(tickets.find(x=>x.id===id));document.getElementById('assign-back').setAttribute('onclick',"go('s-seller')");document.getElementById('assign-cancel').setAttribute('onclick',"go('s-seller')");['as-fname','as-lname','as-email','as-phone'].forEach(i=>document.getElementById(i).value='');go('s-assign');}
+function doAssign(){
+  const fname=document.getElementById('as-fname').value.trim(),lname=document.getElementById('as-lname').value.trim();
+  const email=document.getElementById('as-email').value.trim(),phone=document.getElementById('as-phone').value.trim();
+  if(!fname||!lname||!email){alert('Please fill in name and email.');return;}
+  const t=tickets.find(x=>x.id===assignId);t.status='sold';t.assigned={fname,lname,email,phone,via:'seller'};
+  showSuccess('✅',`${fname} Confirmed!`,`Ticket ${t.id} assigned.`,buildTkt(t),'Done',()=>go('s-seller'));
+}
+
+// ══════════════════════════════════════
+// GUEST
+// ══════════════════════════════════════
+function gTab(tab,btn){
+  ['find','buy','ap'].forEach(t=>document.getElementById('gt-'+t).style.display=t===tab?'flex':'none');
+  document.querySelectorAll('#s-guest .tab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+}
+function findTicket(){
+  const name=document.getElementById('g-search').value.trim().toLowerCase();
+  if(!name){alert('Enter your last name.');return;}
+  const found=tickets.find(t=>t.assigned&&t.assigned.lname.toLowerCase()===name);
+  document.getElementById('g-result').innerHTML=found?`<div style="padding:12px 0 0">${buildTkt(found)}</div>`:`<div style="text-align:center;padding:32px;color:var(--muted)">No ticket found for "${name}".<br>Try the Buy tab.</div>`;
+}
+
+// PAYMENT METHOD
+function selectPayMethod(m){
+  payMethod=m;
+  document.getElementById('pm-ca').className='pay-opt'+(m==='ca'?' sel-ca':'');
+  document.getElementById('pm-pp').className='pay-opt'+(m==='pp'?' sel-pp':'');
+  document.getElementById('buy-btn-ca').style.display=m==='ca'?'flex':'none';
+  document.getElementById('buy-btn-pp').style.display=m==='pp'?'flex':'none';
+  document.getElementById('pp-confirm').style.display='none';
+  document.getElementById('ca-confirm').style.display='none';
+}
+// Init default
+selectPayMethod('ca');
+
+function selType(type,price){
+  selType_=type;selPrice_=price;
+  document.querySelectorAll('.type-card').forEach(c=>{c.classList.remove('sel');c.classList.remove('sel-ap');c.querySelector('.tcheck').textContent='';});
+  const el=document.getElementById('tc-'+type);el.classList.add('sel');el.querySelector('.tcheck').textContent='✓';
+  const label=`$${price.toLocaleString()}`;
+  document.getElementById('buy-btn-ca').innerHTML=`Pay <span style="background:#fff;color:var(--cashapp);border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;margin:0 2px">$</span> Cash App · ${label}`;
+  document.getElementById('buy-btn-pp').innerHTML=`Pay with <span style="background:#fff;color:#003087;font-weight:800;font-size:11px;padding:2px 5px;border-radius:4px;margin:0 2px">Pay<span style="color:#009cde">Pal</span></span> · ${label}`;
+  document.getElementById('pp-confirm').style.display='none';document.getElementById('ca-confirm').style.display='none';
+}
+
+function validateBuyForm(){
+  const name=document.getElementById('b-name').value.trim(),email=document.getElementById('b-email').value.trim();
+  if(!name){alert('Please enter your full name.');return null;}
+  if(!email){alert('Please enter your email.');return null;}
+  return{name,email};
+}
+
+function goPayCA(){
+  const v=validateBuyForm();if(!v)return;
+  sessionStorage.setItem('sb_n',v.name);sessionStorage.setItem('sb_e',v.email);sessionStorage.setItem('sb_t',selType_);sessionStorage.setItem('sb_via','ca');
+  window.open(CASHAPP_URL,'_blank');
+  document.getElementById('buy-btn-ca').style.display='none';
+  document.getElementById('ca-confirm').style.display='block';
+}
+function goPayPP(){
+  const v=validateBuyForm();if(!v)return;
+  sessionStorage.setItem('sb_n',v.name);sessionStorage.setItem('sb_e',v.email);sessionStorage.setItem('sb_t',selType_);sessionStorage.setItem('sb_via','pp');
+  window.open(PAYPAL[selType_],'_blank');
+  document.getElementById('buy-btn-pp').style.display='none';
+  document.getElementById('pp-confirm').style.display='block';
+}
+
+function goPayCA_AP(){
+  const name=document.getElementById('ap-name').value.trim(),email=document.getElementById('ap-email').value.trim();
+  if(!name){alert('Please enter your name.');return;}if(!email){alert('Please enter your email.');return;}
+  sessionStorage.setItem('sb_n',name);sessionStorage.setItem('sb_e',email);sessionStorage.setItem('sb_t','After Party');sessionStorage.setItem('sb_via','ca');
+  window.open(CASHAPP_URL,'_blank');
+  document.querySelector('#gt-ap .btn-ca').style.display='none';
+  document.getElementById('ap-confirm').style.display='block';
+}
+
+function confirmPayment(via){
+  const name=sessionStorage.getItem('sb_n')||'Guest',email=sessionStorage.getItem('sb_e')||'',type=sessionStorage.getItem('sb_t')||selType_;
+  let t=tickets.find(x=>x.type===type&&x.status==='available'&&!x.sellerId);
+  if(!t){const nid='SB'+String(tc++).padStart(3,'0');t=mk(nid,type);tickets.push(t);}
+  const p=name.split(' ');t.status='sold';t.assigned={fname:p[0],lname:p.slice(1).join(' ')||'—',email,phone:'',via};
+  ['sb_n','sb_e','sb_t','sb_via'].forEach(k=>sessionStorage.removeItem(k));
+  const isAP=type==='After Party';
+  showSuccess(isAP?'🎵':'🎟',isAP?`Party time, ${p[0]}!`:`You're Confirmed, ${p[0]}!`,`Payment received via ${via==='ca'?'Cash App':'PayPal'}. See you April 11!`,buildTkt(t),'Done',()=>go('s-home'));
+}
+
+// ══════════════════════════════════════
+// QR
+// ══════════════════════════════════════
+function buildQR(){
+  if(qrBuilt)return;
+  const url=SHORT_LINK+'#register';
+  document.getElementById('qr-canvas').innerHTML='';
+  try{
+    new QRCode(document.getElementById('qr-canvas'),{text:url,width:200,height:200,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
+    qrBuilt=true;
+  }catch(e){
+    document.getElementById('qr-canvas').innerHTML=`<div style="width:200px;height:200px;background:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:12px"><div style="font-size:40px;margin-bottom:8px">📲</div><div style="font-size:11px;color:#333;text-align:center">${url}</div></div>`;
+  }
+}
+function copyLink(){navigator.clipboard.writeText(SHORT_LINK).then(()=>alert('Link copied: '+SHORT_LINK));}
+function shareNative(){
+  if(navigator.share)navigator.share({title:'G Men of Nashville · Sneaker Ball 2026',text:'Register as a ticket seller — 10 tickets instantly!',url:SHORT_LINK});
+  else copyLink();
+}
+if(window.location.hash==='#register')go('s-register');
+
+// ══════════════════════════════════════
+// SOCIAL SHARE
+// ══════════════════════════════════════
+function socialTab(tab,btn){
+  ['ig','fb','tw','txt'].forEach(t=>document.getElementById('social-'+t).style.display=t===tab?'block':'none');
+  document.querySelectorAll('.plat-tab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+}
+
+function copyAd(id){
+  const text=document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(()=>{
+    const btn=document.querySelector(`[onclick="copyAd('${id}')"]`);
+    btn.textContent='Copied!';btn.style.background='var(--green)';btn.style.color='#000';
+    setTimeout(()=>{btn.textContent='Copy';btn.style.background='var(--gold)';btn.style.color='#000';},2000);
+  });
+}
+
+function sharePlatform(p){
+  const shortMsg=`👟 G Men of Nashville Sneaker Ball 2026 — April 11, The Hutton Hotel! Tickets at ${SHORT_LINK} or Cash App ${CASHAPP_TAG}. Dress fly, support literacy. #SneakerBall2026`;
+  const enc=encodeURIComponent(shortMsg),url=encodeURIComponent(SHORT_LINK);
+  const links={
+    instagram:`https://www.instagram.com/`,
+    facebook:`https://www.facebook.com/sharer/sharer.php?u=${url}&quote=${enc}`,
+    twitter:`https://twitter.com/intent/tweet?text=${enc}&url=${url}`,
+    sms:`sms:?body=${enc}`
+  };
+  window.open(links[p],'_blank');
+}
+
+function shareNativeAll(){
+  if(navigator.share){
+    navigator.share({
+      title:'G Men of Nashville · Sneaker Ball 2026',
+      text:`👟 3rd Annual Sneaker Ball — April 11, The Hutton Hotel Nashville! Support kids' literacy while having the night of your life. Tickets at ${SHORT_LINK} or Cash App ${CASHAPP_TAG}. #SneakerBall2026`,
+      url:SHORT_LINK
+    });
+  } else {
+    navigator.clipboard.writeText(`👟 G Men of Nashville Sneaker Ball 2026 — April 11, The Hutton Hotel! Tickets: ${SHORT_LINK} · Cash App: ${CASHAPP_TAG} #SneakerBall2026`).then(()=>alert('Ad copy copied! Paste it anywhere.'));
+  }
+}
+
+// ══════════════════════════════════════
+// TICKET VISUAL
+// ══════════════════════════════════════
+function buildTkt(t){
+  const g=t.assigned?`${t.assigned.fname} ${t.assigned.lname}`:'Unassigned';
+  const e=t.assigned?t.assigned.email:'—';
+  const isAP=t.type==='After Party';
+  const viaBadge=t.assigned&&t.assigned.via?` · <span style="color:${t.assigned.via==='ca'?'var(--cashapp)':'#009cde'}">${t.assigned.via==='ca'?'Cash App ✓':'PayPal ✓'}</span>`:'';
+  return`<div class="tkt${isAP?' afterparty':''} fade-in">
+    <div class="tkt-ev">${isAP?'After Party · 9:00 PM · Analog Room':'3rd Annual · G Men of Nashville'}</div>
+    <div class="tkt-name">${g}</div><div class="tkt-email">${e}</div>
+    <hr class="tkt-div">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div class="tkt-meta">
+        <div class="tkt-mi"><label>Type</label><span>${EMOJI[t.type]} ${t.type}</span></div>
+        <div class="tkt-mi"><label>ID</label><span>${t.id}</span></div>
+        <div class="tkt-mi"><label>Date</label><span>Apr 11</span></div>
+      </div>
+      <div class="tkt-qr"><div class="qr-pat"></div></div>
+    </div>
+    <div class="tkt-foot">
+      <div class="tkt-venue">${isAP?'Analog Room · Nashville':'The Hutton Hotel · Nashville'}${viaBadge}</div>
+      <div class="badge ${t.status==='sold'?'bg':'bb'}">${t.status==='sold'?'✓ Confirmed':'Pending'}</div>
+    </div>
+  </div>`;
+}
+
+// ══════════════════════════════════════
+// SUCCESS HELPER
+// ══════════════════════════════════════
+function showSuccess(icon,title,sub,tkt,btnLabel,btnAction){
+  document.getElementById('suc-icon').textContent=icon;
+  document.getElementById('suc-title').textContent=title;
+  document.getElementById('suc-sub').textContent=sub;
+  document.getElementById('suc-tkt').innerHTML=tkt||'';
+  document.getElementById('suc-count').innerHTML='';
+  document.getElementById('suc-primary').textContent=btnLabel||'Done';
+  document.getElementById('suc-primary').onclick=btnAction||function(){go('s-home');};
+  document.getElementById('suc-secondary').style.display='none';
+  go('s-success');
+}
+
+// ══════════════════════════════════════
+// MODAL
+// ══════════════════════════════════════
+function showModal(t,s,cb,btn='Confirm'){
+  document.getElementById('modal-t').textContent=t;document.getElementById('modal-s').textContent=s;
+  document.getElementById('modal-ok').textContent=btn;modalCb=cb;document.getElementById('modal').classList.add('open');
+  document.getElementById('modal-ok').onclick=()=>{closeModal();if(modalCb)modalCb();};
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+</script>
+</body>
+</html>
